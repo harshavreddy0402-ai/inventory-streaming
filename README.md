@@ -1,4 +1,9 @@
 # Event-driven inventory monitoring
+
+## Interactive analytics application
+
+Launch the full multi-page workspace with `python3 portal.py`, then open http://127.0.0.1:8769. See [PORTAL.md](PORTAL.md) for setup, data sources, and controls.
+
 Independent, AI-assisted portfolio project using synthetic events. Inventory services deliver repeated and out-of-order stock movements; the consumer must preserve correct totals and identify data issues.
 
 ```mermaid
