@@ -1,0 +1,8 @@
+{"event_id":"E1","sku":"A10","location":"DAL","event_time":"2026-12-01T09:00:00Z","delta":50}
+{"event_id":"E2","sku":"A10","location":"DAL","event_time":"2026-12-01T11:04:00Z","delta":-12}
+{"event_id":"E3","sku":"A10","location":"DAL","event_time":"2026-12-01T10:30:00Z","delta":-8}
+{"event_id":"E2","sku":"A10","location":"DAL","event_time":"2026-12-01T11:04:00Z","delta":-12}
+{"event_id":"E4","sku":"B20","location":"HOU","event_time":"2026-12-01T09:00:00Z","delta":4}
+{"event_id":"E5","sku":"B20","location":"HOU","event_time":"2026-12-01T09:30:00Z","delta":-6}
+{"event_id":"E6","sku":"B20","location":"HOU","event_time":"2026-12-01T10:30:00Z","delta":"bad"}
+{"event_id":"E2","sku":"A10","location":"DAL","event_time":"2026-12-01T11:04:00Z","delta":-100}

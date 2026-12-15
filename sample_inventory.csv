@@ -1,0 +1,3 @@
+sku,location,units_on_hand,status
+A10,DAL,30,OK
+B20,HOU,-2,CHECK
