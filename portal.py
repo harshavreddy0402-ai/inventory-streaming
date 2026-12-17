@@ -144,6 +144,37 @@ def inspect_keys(rows, keys):
     return issues
 
 
+
+def decision_rows(rows):
+    groups = defaultdict(list)
+    for event in rows:
+        groups[event["sku"], event["location"]].append(event)
+    for (sku, location), events in groups.items():
+        units = low = episodes = 0
+        first = None
+        for event in sorted(events, key=lambda x: (x["event_time"], x["event_id"])):
+            previous = units
+            units += int(event["delta"])
+            low = min(low, units)
+            # Repeated issues while already negative belong to one shortage episode.
+            if previous >= 0 > units:
+                episodes += 1
+                first = first or event["event_time"]
+        yield dict(location=location, sku=sku, episodes=episodes, first_shortage=first,
+                   peak_shortage=-low, closing_units=units)
+
+
+def add_analysis(app):
+    pages = app["pages"]
+    decisions = list(decision_rows(pages["events"]["rows"]))
+    pages["analysis"] = page("Stockout history",
+        "Event-time reconstruction from zero opening stock. Ties use event ID. A recovered balance can hide a prior shortage.", rows=decisions, filters=["location"],
+        charts=[chart("peak shortage by location (up to 15 groups)",
+                      agg(decisions, "location", "peak_shortage"), "number")])
+
+    return app
+
+
 def add_audit(app, source, keys):
     pages = app["pages"]
     dataset = pages[source]
@@ -172,7 +203,7 @@ def add_audit(app, source, keys):
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--port",type=int,default=PORT)
     if "configure_args" in globals():configure_args(ap)
-    args=ap.parse_args();app=add_audit(load_project(args), "events", ["event_id"])
+    args=ap.parse_args();app=add_audit(add_analysis(load_project(args)), "events", ["event_id"])
     server=ThreadingHTTPServer(("127.0.0.1",args.port),handler(app))
     print(f'{app["name"]}: http://127.0.0.1:{args.port}',flush=True)
     try:server.serve_forever()

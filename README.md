@@ -1,5 +1,11 @@
 # Event-driven inventory monitoring
- 
+
+## Stockout history
+
+Open [Stockout history](http://127.0.0.1:8769/?page=analysis) after starting the portal below.
+Event-time reconstruction from zero opening stock. Ties use event ID. A recovered balance can hide a prior shortage. The chart summarizes the snapshot; filters narrow the table and CSV export.
+Run `python3 -m unittest test_decisions test_key_audit` for regression checks.
+
 ## Investigate record quality
 
 Run `python3 portal.py` and open [Key audit](http://127.0.0.1:8769/?page=audit).
